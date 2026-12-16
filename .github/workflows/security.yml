@@ -16,8 +16,12 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Scan repository for secrets
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: "false"
+      - name: Install Gitleaks
+        shell: bash
+        run: |
+          version=8.30.1
+          curl --fail --silent --show-error --location \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz" \
+            | tar --extract --gzip --directory "$RUNNER_TEMP" gitleaks
+      - name: Scan complete Git history for secrets
+        run: "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1
