@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {"user": {"title": "Connect to TP-Link extender", "description": "Enter the local IP address and local management password.", "data": {"host": "IP address", "password": "Local password"}}},
+    "error": {"cannot_connect": "Unable to connect to the extender.", "invalid_auth": "The local password is incorrect."},
+    "abort": {"already_configured": "This extender is already configured."}
+  },
+  "options": {
+    "step": {"init": {"title": "Polling interval", "data": {"scan_interval": "Polling interval (seconds)"}}}
+  },
+  "entity": {
+    "sensor": {
+      "clients_total": {"name": "Connected clients"}, "clients_24ghz": {"name": "2.4 GHz clients"}, "clients_5ghz": {"name": "5 GHz clients"}, "rssi_24ghz": {"name": "2.4 GHz RSSI"}, "rssi_5ghz": {"name": "5 GHz RSSI"}, "channel_24ghz": {"name": "2.4 GHz channel"}, "channel_5ghz": {"name": "5 GHz channel"}, "ssid_24ghz": {"name": "2.4 GHz SSID"}, "ssid_5ghz": {"name": "5 GHz SSID"}, "mode": {"name": "Operating mode"}
+    },
+    "binary_sensor": {
+      "internet_connected": {"name": "Internet connection"}, "connected_24ghz": {"name": "2.4 GHz connection"}, "connected_5ghz": {"name": "5 GHz connection"}, "high_speed": {"name": "High Speed mode"}, "onemesh": {"name": "OneMesh"}
+    }
+  }
+}
+

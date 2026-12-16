@@ -1,0 +1,2 @@
+{"config":{"step":{"user":{"title":"Pripojenie k TP-Link extenderu","description":"Zadajte lokálnu IP adresu a heslo na správu extendera.","data":{"host":"IP adresa","password":"Lokálne heslo"}}},"error":{"cannot_connect":"K extenderu sa nedá pripojiť.","invalid_auth":"Lokálne heslo nie je správne."},"abort":{"already_configured":"Tento extender je už nakonfigurovaný."}},"options":{"step":{"init":{"title":"Interval aktualizácie","data":{"scan_interval":"Interval aktualizácie (sekundy)"}}}}}
+

@@ -1,0 +1,55 @@
+"""Sensors exposed by the extender."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
+
+from .const import DOMAIN
+
+
+@dataclass(frozen=True, kw_only=True)
+class ExtenderSensorDescription(SensorEntityDescription):
+    key: str
+
+
+SENSORS = (
+    ExtenderSensorDescription(key="clients_total", translation_key="clients_total", icon="mdi:account-multiple"),
+    ExtenderSensorDescription(key="clients_24ghz", translation_key="clients_24ghz", icon="mdi:wifi"),
+    ExtenderSensorDescription(key="clients_5ghz", translation_key="clients_5ghz", icon="mdi:wifi"),
+    ExtenderSensorDescription(key="rssi_24ghz", translation_key="rssi_24ghz", native_unit_of_measurement="dBm", icon="mdi:signal"),
+    ExtenderSensorDescription(key="rssi_5ghz", translation_key="rssi_5ghz", native_unit_of_measurement="dBm", icon="mdi:signal"),
+    ExtenderSensorDescription(key="channel_24ghz", translation_key="channel_24ghz", icon="mdi:radio-tower"),
+    ExtenderSensorDescription(key="channel_5ghz", translation_key="channel_5ghz", icon="mdi:radio-tower"),
+    ExtenderSensorDescription(key="ssid_24ghz", translation_key="ssid_24ghz", icon="mdi:wifi"),
+    ExtenderSensorDescription(key="ssid_5ghz", translation_key="ssid_5ghz", icon="mdi:wifi"),
+    ExtenderSensorDescription(key="mode", translation_key="mode", icon="mdi:access-point-network"),
+)
+
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    _api, coordinator = entry.runtime_data
+    async_add_entities(ExtenderSensor(coordinator, entry, description) for description in SENSORS)
+
+
+class ExtenderSensor(CoordinatorEntity, SensorEntity):
+    _attr_has_entity_name = True
+
+    def __init__(self, coordinator, entry, description):
+        super().__init__(coordinator)
+        self.entity_description = description
+        identity = coordinator.data.get("identity") or entry.entry_id
+        self._attr_unique_id = f"{identity}_{description.key}".lower().replace(":", "").replace("-", "")
+        self._attr_device_info = {
+            "identifiers": {(DOMAIN, str(identity))},
+            "name": "TP-Link RE200 V4",
+            "manufacturer": "TP-Link",
+            "model": "RE200 V4",
+        }
+
+    @property
+    def native_value(self):
+        return self.coordinator.data.get(self.entity_description.key)
+

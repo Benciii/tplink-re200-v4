@@ -1,0 +1,2 @@
+{"config":{"step":{"user":{"title":"Connect to TP-Link extender","description":"Enter the local IP address and local management password.","data":{"host":"IP address","password":"Local password"}}},"error":{"cannot_connect":"Unable to connect to the extender.","invalid_auth":"The local password is incorrect."},"abort":{"already_configured":"This extender is already configured."}},"options":{"step":{"init":{"title":"Polling interval","data":{"scan_interval":"Polling interval (seconds)"}}}}}
+
