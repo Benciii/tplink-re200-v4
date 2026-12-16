@@ -23,7 +23,7 @@ READ_FORMS = (
 )
 
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
-_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}:){5}[0-9a-f]{2}(?![\w])", re.I)
+_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![\w])", re.I)
 
 
 class TPLinkExtenderError(Exception):

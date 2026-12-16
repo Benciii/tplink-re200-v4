@@ -25,11 +25,11 @@ READ_FORMS = (
 )
 
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
-_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}:){5}[0-9a-f]{2}(?![\w])", re.I)
+_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![\w])", re.I)
 _SECRET_KEY_RE = re.compile(r"stok|token|cookie|password|passwd|secret|sysauth", re.I)
 _MAC_KEY_RE = re.compile(r"mac|bssid", re.I)
 _SSID_KEY_RE = re.compile(r"ssid|network[_ -]?name|wifi[_ -]?name", re.I)
-_SERIAL_KEY_RE = re.compile(r"serial|serial[_ -]?number|device[_ -]?id", re.I)
+_SERIAL_KEY_RE = re.compile(r"serial|serial[_ -]?number|device[_ -]?id|^sn$", re.I)
 _NAME_KEY_RE = re.compile(
     r"(?:client|device|host|hostname|station)[_ -]?(?:name|alias)?$|^(?:name|alias|description)$",
     re.I,
