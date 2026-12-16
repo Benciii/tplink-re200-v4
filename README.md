@@ -19,7 +19,7 @@ not been verified.
 - Read-only binary sensors for Internet, band connectivity, High Speed, and OneMesh.
 - No reboot, configuration writes, switches, or other mutating operations.
 
-This is the first experimental release (`0.1.0`).
+This project is experimental. The current release is `0.1.1`.
 
 ## HACS installation
 
@@ -38,8 +38,4 @@ config entry.
 ```bash
 python -m pytest -q
 ```
-
-The repository must never contain HAR captures, passwords, authentication
-tokens, cookies, private IP addresses, real MAC addresses, virtual environments,
-or diagnostic output containing device-specific data.
 
