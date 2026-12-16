@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added automated Gitleaks scanning in GitHub Actions.
+- Improved diagnostic anonymization and runtime error redaction.
+- Set a privacy-preserving GitHub noreply identity for future commits.
+
 ## 0.1.1
 
 - Fixed entity naming by adding Home Assistant entity translations for English and Slovak.

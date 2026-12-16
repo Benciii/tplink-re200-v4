@@ -22,6 +22,9 @@ READ_FORMS = (
     ("admin/system", "sysmode"),
 )
 
+_IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
+_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}:){5}[0-9a-f]{2}(?![\w])", re.I)
+
 
 class TPLinkExtenderError(Exception):
     """Base API error."""
@@ -44,7 +47,9 @@ class TPLinkExtenderHttpError(TPLinkExtenderConnectionError):
 
 
 def _safe_error(error: Exception) -> str:
-    return re.sub(r"(;stok=)[^/?]+", r"\1<redacted>", str(error), flags=re.I)
+    message = re.sub(r"(;stok=)[^/?]+", r"\1<redacted>", str(error), flags=re.I)
+    message = _MAC_RE.sub("<redacted-mac>", message)
+    return _IP_RE.sub("<redacted-ip>", message)
 
 
 def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:

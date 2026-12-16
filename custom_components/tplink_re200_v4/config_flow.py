@@ -8,7 +8,7 @@ from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.core import callback
 
 from .api import TPLinkExtenderApi, TPLinkExtenderAuthError, TPLinkExtenderError
-from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN, MIN_SCAN_INTERVAL
+from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN, MIN_SCAN_INTERVAL, NAME
 
 
 class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -25,7 +25,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     raise TPLinkExtenderError("Device identity was not returned")
                 await self.async_set_unique_id(str(identity).lower().replace(":", "-").replace("-", ""))
                 self._abort_if_unique_id_configured()
-                return self.async_create_entry(title=f"TP-Link RE200 V4 ({user_input[CONF_HOST]})", data=user_input)
+                return self.async_create_entry(title=NAME, data=user_input)
             except TPLinkExtenderAuthError:
                 errors["base"] = "invalid_auth"
             except TPLinkExtenderError:

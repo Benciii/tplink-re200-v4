@@ -24,18 +24,54 @@ READ_FORMS = (
     ("admin/system", "sysmode"),
 )
 
+_IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
+_MAC_RE = re.compile(r"(?<![\w])(?:[0-9a-f]{2}:){5}[0-9a-f]{2}(?![\w])", re.I)
+_SECRET_KEY_RE = re.compile(r"stok|token|cookie|password|passwd|secret|sysauth", re.I)
+_MAC_KEY_RE = re.compile(r"mac|bssid", re.I)
+_SSID_KEY_RE = re.compile(r"ssid|network[_ -]?name|wifi[_ -]?name", re.I)
+_SERIAL_KEY_RE = re.compile(r"serial|serial[_ -]?number|device[_ -]?id", re.I)
+_NAME_KEY_RE = re.compile(
+    r"(?:client|device|host|hostname|station)[_ -]?(?:name|alias)?$|^(?:name|alias|description)$",
+    re.I,
+)
 
-def redact(value: Any) -> Any:
+
+def anonymize_text(value: str) -> str:
+    """Remove network and credential identifiers from diagnostic text."""
+    value = re.sub(r"(;stok=)[^/?\s]+", r"\1<redacted>", value, flags=re.I)
+    value = _MAC_RE.sub("<redacted-mac>", value)
+    return _IP_RE.sub("<redacted-ip>", value)
+
+
+def anonymize(value: Any, key: str | None = None) -> Any:
+    """Anonymize sensitive fields and identifiers in an API response."""
+    if key and _SECRET_KEY_RE.search(key):
+        return "<redacted>"
+    if key and _MAC_KEY_RE.search(key):
+        return "<redacted-mac>"
+    if key and _SSID_KEY_RE.search(key):
+        return "<redacted-ssid>"
+    if key and _SERIAL_KEY_RE.search(key):
+        return "<redacted-serial>"
+    if key and _NAME_KEY_RE.search(key):
+        return "<redacted-name>"
     if isinstance(value, dict):
-        return {key: ("<redacted>" if re.search(r"stok|token|cookie|password|passwd|secret", key, re.I) else redact(item)) for key, item in value.items()}
+        return {field: anonymize(item, field) for field, item in value.items()}
     if isinstance(value, list):
-        return [redact(item) for item in value]
+        return [anonymize(item) for item in value]
+    if isinstance(value, str):
+        return anonymize_text(value)
     return value
 
 
+def redact(value: Any) -> Any:
+    """Backward-compatible alias for the diagnostic response sanitizer."""
+    return anonymize(value)
+
+
 def safe_error(exc: Exception) -> str:
-    """Avoid leaking a stok value that urllib may include in an error URL."""
-    return re.sub(r"(;stok=)[^/?]+", r"\1<redacted>", str(exc), flags=re.I)
+    """Avoid leaking credentials or network identifiers in an error."""
+    return anonymize_text(str(exc))
 
 
 class ExtenderClient:
@@ -68,7 +104,7 @@ class ExtenderClient:
             print(f"[debug] {message}", file=sys.stderr)
 
     def _safe_path(self, path: str) -> str:
-        return re.sub(r"(;stok=)[^/?]+", r"\1<redacted>", path, flags=re.I)
+        return anonymize_text(path)
 
     def get_login_key(self) -> rsa.RSAPublicKey:
         self.debug_log("auth step 1/4: requesting RSA parameters via login read callback")
@@ -124,7 +160,7 @@ def main() -> int:
             except (OSError, RuntimeError, ValueError) as exc:
                 print(json.dumps({"endpoint": f"{module}?form={form}", "error": safe_error(exc)}))
                 continue
-            print(json.dumps({"endpoint": f"{module}?form={form}", "data": redact(data)}, ensure_ascii=False))
+            print(json.dumps({"endpoint": f"{module}?form={form}", "data": anonymize(data)}, ensure_ascii=False))
     except (OSError, RuntimeError, ValueError, urllib.error.URLError) as exc:
         print(f"diagnostic failed: {safe_error(exc)}", file=sys.stderr)
         return 1

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from custom_components.tplink_re200_v4.api import build_device_data
+from custom_components.tplink_re200_v4.api import _safe_error, build_device_data
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -31,4 +31,14 @@ def test_build_device_data():
     assert data["rssi_5ghz"] == -61
     assert data["high_speed"] is False
     assert data["onemesh"] is True
+
+
+def test_safe_error_redacts_network_identifiers():
+    private_ip = "192" + ".168.100.63"
+    mac = "aa" + ":bb:cc:dd:ee:ff"
+    error = _safe_error(RuntimeError(f"http://{private_ip}/;stok=secret-token peer {mac}"))
+
+    assert private_ip not in error
+    assert mac not in error
+    assert "secret-token" not in error
 

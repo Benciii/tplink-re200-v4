@@ -1,14 +1,20 @@
 *.har
 *.HAR
 har/
+.har/
 .env
 *.env
+*.env.*
 credentials*
 secrets*
 *.secret
 *.password
+*.pem
+*.key
 diagnostics/
 output/
+*.dump
+*.trace
 *.log
 *.jsonl
 __pycache__/
@@ -16,4 +22,5 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.DS_Store
 
