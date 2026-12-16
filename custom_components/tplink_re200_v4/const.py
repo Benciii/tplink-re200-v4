@@ -4,7 +4,7 @@ from homeassistant.const import Platform
 
 DOMAIN = "tplink_re200_v4"
 NAME = "TP-Link RE200 V4"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 CONF_HOST = "host"
 CONF_PASSWORD = "password"
 CONF_SCAN_INTERVAL = "scan_interval"

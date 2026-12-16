@@ -1,7 +1,7 @@
 {
   "domain": "tplink_re200_v4",
   "name": "TP-Link RE200 V4",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "documentation": "https://github.com/Benciii/tplink-re200-v4",
   "issue_tracker": "https://github.com/Benciii/tplink-re200-v4/issues",
   "codeowners": [],

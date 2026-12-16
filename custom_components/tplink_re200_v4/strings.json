@@ -9,10 +9,10 @@
   },
   "entity": {
     "sensor": {
-      "clients_total": {"name": "Connected clients"}, "clients_24ghz": {"name": "2.4 GHz clients"}, "clients_5ghz": {"name": "5 GHz clients"}, "rssi_24ghz": {"name": "2.4 GHz RSSI"}, "rssi_5ghz": {"name": "5 GHz RSSI"}, "channel_24ghz": {"name": "2.4 GHz channel"}, "channel_5ghz": {"name": "5 GHz channel"}, "ssid_24ghz": {"name": "2.4 GHz SSID"}, "ssid_5ghz": {"name": "5 GHz SSID"}, "mode": {"name": "Operating mode"}
+      "clients_total": {"name": "Connected clients"}, "clients_24ghz": {"name": "Connected clients 2.4 GHz"}, "clients_5ghz": {"name": "Connected clients 5 GHz"}, "rssi_24ghz": {"name": "Signal strength 2.4 GHz"}, "rssi_5ghz": {"name": "Signal strength 5 GHz"}, "channel_24ghz": {"name": "Channel 2.4 GHz"}, "channel_5ghz": {"name": "Channel 5 GHz"}, "ssid_24ghz": {"name": "SSID 2.4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Operating mode"}
     },
     "binary_sensor": {
-      "internet_connected": {"name": "Internet connection"}, "connected_24ghz": {"name": "2.4 GHz connection"}, "connected_5ghz": {"name": "5 GHz connection"}, "high_speed": {"name": "High Speed mode"}, "onemesh": {"name": "OneMesh"}
+      "internet_connected": {"name": "Internet connectivity"}, "connected_24ghz": {"name": "2.4 GHz connectivity"}, "connected_5ghz": {"name": "5 GHz connectivity"}, "high_speed": {"name": "High Speed mode"}, "onemesh": {"name": "OneMesh"}
     }
   }
 }
