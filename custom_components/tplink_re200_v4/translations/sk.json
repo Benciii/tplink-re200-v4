@@ -1,2 +1,18 @@
-{"config":{"step":{"user":{"title":"Pripojenie k TP-Link extenderu","description":"Zadajte lokálnu IP adresu a heslo na správu extendera.","data":{"host":"IP adresa","password":"Lokálne heslo"}}},"error":{"cannot_connect":"K extenderu sa nedá pripojiť.","invalid_auth":"Lokálne heslo nie je správne."},"abort":{"already_configured":"Tento extender je už nakonfigurovaný."}},"options":{"step":{"init":{"title":"Interval aktualizácie","data":{"scan_interval":"Interval aktualizácie (sekundy)"}}}},"entity":{"sensor":{"clients_total":{"name":"Pripojení klienti"},"clients_24ghz":{"name":"Pripojení klienti 2,4 GHz"},"clients_5ghz":{"name":"Pripojení klienti 5 GHz"},"rssi_24ghz":{"name":"Sila signálu 2,4 GHz"},"rssi_5ghz":{"name":"Sila signálu 5 GHz"},"channel_24ghz":{"name":"Kanál 2,4 GHz"},"channel_5ghz":{"name":"Kanál 5 GHz"},"ssid_24ghz":{"name":"SSID 2,4 GHz"},"ssid_5ghz":{"name":"SSID 5 GHz"},"mode":{"name":"Prevádzkový režim"},"firmware_version":{"name":"Verzia firmvéru"},"hardware_version":{"name":"Hardvérová verzia"}},"binary_sensor":{"internet_connected":{"name":"Internetové pripojenie"},"connected_24ghz":{"name":"Pripojenie 2,4 GHz"},"connected_5ghz":{"name":"Pripojenie 5 GHz"},"high_speed":{"name":"Režim High Speed"},"onemesh":{"name":"OneMesh"}}}}
-
+{
+  "config": {
+    "step": {"user": {"title": "Pripojenie k TP-Link extenderu", "description": "Zadajte lokálnu IP adresu a heslo na správu extendera.", "data": {"host": "IP adresa", "password": "Lokálne heslo"}}},
+    "error": {"cannot_connect": "K extenderu sa nedá pripojiť.", "invalid_auth": "Lokálne heslo nie je správne."},
+    "abort": {"already_configured": "Tento extender je už nakonfigurovaný."}
+  },
+  "options": {
+    "step": {"init": {"title": "Interval aktualizácie a sledovanie zariadení", "data": {"scan_interval": "Interval aktualizácie (sekundy)", "track_clients": "Povoliť lokálne sledovanie klientov"}}}
+  },
+  "entity": {
+    "sensor": {
+      "clients_total": {"name": "Pripojení klienti"}, "clients_24ghz": {"name": "Pripojení klienti 2,4 GHz"}, "clients_5ghz": {"name": "Pripojení klienti 5 GHz"}, "rssi_24ghz": {"name": "Sila signálu 2,4 GHz"}, "rssi_5ghz": {"name": "Sila signálu 5 GHz"}, "channel_24ghz": {"name": "Kanál 2,4 GHz"}, "channel_5ghz": {"name": "Kanál 5 GHz"}, "ssid_24ghz": {"name": "SSID 2,4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Prevádzkový režim"}, "firmware_version": {"name": "Verzia firmvéru"}, "hardware_version": {"name": "Hardvérová verzia"}, "signal_quality_24ghz": {"name": "Kvalita signálu 2,4 GHz"}, "signal_quality_5ghz": {"name": "Kvalita signálu 5 GHz"}
+    },
+    "binary_sensor": {
+      "internet_connected": {"name": "Internetové pripojenie"}, "connected_24ghz": {"name": "Pripojenie 2,4 GHz"}, "connected_5ghz": {"name": "Pripojenie 5 GHz"}, "high_speed": {"name": "Režim High Speed"}, "onemesh": {"name": "OneMesh"}
+    }
+  }
+}

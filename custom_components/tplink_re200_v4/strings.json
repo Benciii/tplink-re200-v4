@@ -5,11 +5,11 @@
     "abort": {"already_configured": "This extender is already configured."}
   },
   "options": {
-    "step": {"init": {"title": "Polling interval", "data": {"scan_interval": "Polling interval (seconds)"}}}
+    "step": {"init": {"title": "Polling interval and device tracking", "data": {"scan_interval": "Polling interval (seconds)", "track_clients": "Enable local client device tracking"}}}
   },
   "entity": {
     "sensor": {
-      "clients_total": {"name": "Connected clients"}, "clients_24ghz": {"name": "Connected clients 2.4 GHz"}, "clients_5ghz": {"name": "Connected clients 5 GHz"}, "rssi_24ghz": {"name": "Signal strength 2.4 GHz"}, "rssi_5ghz": {"name": "Signal strength 5 GHz"}, "channel_24ghz": {"name": "Channel 2.4 GHz"}, "channel_5ghz": {"name": "Channel 5 GHz"}, "ssid_24ghz": {"name": "SSID 2.4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Operating mode"}, "firmware_version": {"name": "Firmware version"}, "hardware_version": {"name": "Hardware version"}
+      "clients_total": {"name": "Connected clients"}, "clients_24ghz": {"name": "Connected clients 2.4 GHz"}, "clients_5ghz": {"name": "Connected clients 5 GHz"}, "rssi_24ghz": {"name": "Signal strength 2.4 GHz"}, "rssi_5ghz": {"name": "Signal strength 5 GHz"}, "channel_24ghz": {"name": "Channel 2.4 GHz"}, "channel_5ghz": {"name": "Channel 5 GHz"}, "ssid_24ghz": {"name": "SSID 2.4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Operating mode"}, "firmware_version": {"name": "Firmware version"}, "hardware_version": {"name": "Hardware version"}, "signal_quality_24ghz": {"name": "Signal quality 2.4 GHz"}, "signal_quality_5ghz": {"name": "Signal quality 5 GHz"}
     },
     "binary_sensor": {
       "internet_connected": {"name": "Internet connectivity"}, "connected_24ghz": {"name": "2.4 GHz connectivity"}, "connected_5ghz": {"name": "5 GHz connectivity"}, "high_speed": {"name": "High Speed mode"}, "onemesh": {"name": "OneMesh"}

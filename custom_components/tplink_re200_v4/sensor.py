@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
-from homeassistant.const import CONF_HOST
+from homeassistant.const import CONF_HOST, PERCENTAGE
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, get_configuration_url
@@ -29,6 +29,8 @@ SENSORS = (
     ExtenderSensorDescription(key="mode", translation_key="mode", icon="mdi:access-point-network"),
     ExtenderSensorDescription(key="firmware_version", translation_key="firmware_version", icon="mdi:chip"),
     ExtenderSensorDescription(key="hardware_version", translation_key="hardware_version", icon="mdi:memory"),
+    ExtenderSensorDescription(key="signal_quality_24ghz", translation_key="signal_quality_24ghz", native_unit_of_measurement=PERCENTAGE, icon="mdi:signal-cellular-3"),
+    ExtenderSensorDescription(key="signal_quality_5ghz", translation_key="signal_quality_5ghz", native_unit_of_measurement=PERCENTAGE, icon="mdi:signal-cellular-3"),
 )
 
 

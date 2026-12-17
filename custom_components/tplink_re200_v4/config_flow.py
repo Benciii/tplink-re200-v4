@@ -8,7 +8,15 @@ from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.core import callback
 
 from .api import TPLinkExtenderApi, TPLinkExtenderAuthError, TPLinkExtenderError
-from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN, MIN_SCAN_INTERVAL, NAME
+from .const import (
+    CONF_SCAN_INTERVAL,
+    CONF_TRACK_CLIENTS,
+    DEFAULT_SCAN_INTERVAL,
+    DEFAULT_TRACK_CLIENTS,
+    DOMAIN,
+    MIN_SCAN_INTERVAL,
+    NAME,
+)
 
 
 class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -52,6 +60,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             step_id="init",
             data_schema=vol.Schema({
                 vol.Required(CONF_SCAN_INTERVAL, default=self.config_entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)): vol.All(int, vol.Range(min=MIN_SCAN_INTERVAL, max=3600)),
+                vol.Required(CONF_TRACK_CLIENTS, default=self.config_entry.options.get(CONF_TRACK_CLIENTS, DEFAULT_TRACK_CLIENTS)): bool,
             }),
         )
 

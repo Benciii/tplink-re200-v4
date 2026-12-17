@@ -16,13 +16,19 @@ not been verified.
 - Configurable polling interval through Options Flow.
 - Device Registry support with a stable identity based on the extender MAC.
 - Read-only sensors for clients, RSSI, channels, SSIDs, operating mode, firmware version, and hardware version.
+- Read-only signal quality percentage sensors for 2.4 GHz and 5 GHz.
 - Read-only binary sensors for Internet, band connectivity, High Speed, and OneMesh.
+- Optional local client Device Tracker, disabled by default.
 - No reboot, configuration writes, switches, or other mutating operations.
 
-This project is experimental. The next unreleased version is `0.2.0`.
+This project is experimental. The next unreleased version is `0.3.0`.
 
 The tested firmware does not expose a verified uptime value through the local
 read-only API, so this version does not create an uptime sensor.
+
+The tested local API did not provide verified write endpoints for LED control,
+night mode, LED scheduling, reboot, High Speed control, band control, OneMesh
+control, or firmware installation/update checks. These controls are not exposed.
 
 ## HACS installation
 

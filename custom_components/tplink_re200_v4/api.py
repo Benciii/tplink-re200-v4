@@ -53,8 +53,19 @@ def _safe_error(error: Exception) -> str:
     return _IP_RE.sub("<redacted-ip>", message)
 
 
+def _as_percentage(value: Any) -> int | float | None:
+    """Convert a valid 0-100 percentage without exposing malformed data."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not 0 <= number <= 100:
+        return None
+    return int(number) if number.is_integer() else number
+
+
 def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
-    """Normalize the six API responses into a HA-friendly immutable snapshot."""
+    """Normalize the read-only API responses into a HA-friendly snapshot."""
     repeater = responses.get(("admin/status", "repeater"), {}) or {}
     root_ap = responses.get(("admin/status", "rootAP"), {}) or {}
     clients = responses.get(("admin/status", "device"), []) or []
@@ -69,8 +80,11 @@ def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
         "clients_total": len(clients),
         "clients_24ghz": len(clients_24),
         "clients_5ghz": len(clients_5),
+        "clients": clients,
         "rssi_24ghz": root_ap.get("ap_rssi_24g"),
         "rssi_5ghz": root_ap.get("ap_rssi_5g"),
+        "signal_quality_24ghz": _as_percentage(root_ap.get("ap_signal_24g")),
+        "signal_quality_5ghz": _as_percentage(root_ap.get("ap_signal_5g")),
         "channel_24ghz": repeater.get("repeater_channel_24g", root_ap.get("ap_channel_24g")),
         "channel_5ghz": repeater.get("repeater_channel_5g", root_ap.get("ap_channel_5g")),
         "ssid_24ghz": repeater.get("repeater_ssid_24g"),

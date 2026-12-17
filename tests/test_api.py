@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 from custom_components.tplink_re200_v4.api import READ_FORMS, _safe_error, build_device_data
-from custom_components.tplink_re200_v4.const import get_configuration_url
+from custom_components.tplink_re200_v4.const import DEFAULT_TRACK_CLIENTS, get_configuration_url
+from custom_components.tplink_re200_v4.device_tracker import _normalize_mac
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -31,6 +32,8 @@ def test_build_device_data():
     assert data["clients_5ghz"] == 1
     assert data["rssi_24ghz"] == -55
     assert data["rssi_5ghz"] == -61
+    assert data["signal_quality_24ghz"] == 72
+    assert data["signal_quality_5ghz"] == 64
     assert data["high_speed"] is False
     assert data["onemesh"] is True
     assert data["firmware_version"] == "1.0.8 Build 20210916 Rel. 59255"
@@ -52,4 +55,6 @@ def test_firmware_endpoint_and_configuration_url_are_supported():
     assert not any(form == "uptime" for _module, form in READ_FORMS)
     assert get_configuration_url("192.0.2.10") == "http://192.0.2.10"
     assert get_configuration_url("http://192.0.2.10/") == "http://192.0.2.10"
+    assert DEFAULT_TRACK_CLIENTS is False
+    assert _normalize_mac("aa-bb-cc-dd-ee-ff") == "aabbccddeeff"
 

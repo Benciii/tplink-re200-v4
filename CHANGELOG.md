@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.3.0 (unreleased)
+
+- Added an optional local client Device Tracker, disabled by default.
+- Added read-only signal quality percentage sensors for both Wi-Fi bands.
+- Documented unsupported write and firmware-update operations that were not verified through the local API.
+
+## 0.2.0
 
 - Added read-only firmware version and hardware version sensors from the supported firmware endpoint.
 - Added the extender's local configuration URL to the Home Assistant Device Registry.
