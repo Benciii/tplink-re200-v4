@@ -22,6 +22,8 @@ BINARY_SENSORS = (
     ExtenderBinaryDescription(key="connected_5ghz", translation_key="connected_5ghz", device_class="connectivity"),
     ExtenderBinaryDescription(key="high_speed", translation_key="high_speed", icon="mdi:speedometer"),
     ExtenderBinaryDescription(key="onemesh", translation_key="onemesh", icon="mdi:mesh"),
+    ExtenderBinaryDescription(key="led_enabled", translation_key="led_enabled", icon="mdi:led-on"),
+    ExtenderBinaryDescription(key="led_schedule_enabled", translation_key="led_schedule_enabled", icon="mdi:calendar-clock"),
 )
 
 

@@ -9,10 +9,16 @@
   },
   "entity": {
     "sensor": {
-      "clients_total": {"name": "Pripojení klienti"}, "clients_24ghz": {"name": "Pripojení klienti 2,4 GHz"}, "clients_5ghz": {"name": "Pripojení klienti 5 GHz"}, "rssi_24ghz": {"name": "Sila signálu 2,4 GHz"}, "rssi_5ghz": {"name": "Sila signálu 5 GHz"}, "channel_24ghz": {"name": "Kanál 2,4 GHz"}, "channel_5ghz": {"name": "Kanál 5 GHz"}, "ssid_24ghz": {"name": "SSID 2,4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Prevádzkový režim"}, "firmware_version": {"name": "Verzia firmvéru"}, "hardware_version": {"name": "Hardvérová verzia"}, "signal_quality_24ghz": {"name": "Kvalita signálu 2,4 GHz"}, "signal_quality_5ghz": {"name": "Kvalita signálu 5 GHz"}
+      "clients_total": {"name": "Pripojení klienti"}, "clients_24ghz": {"name": "Pripojení klienti 2,4 GHz"}, "clients_5ghz": {"name": "Pripojení klienti 5 GHz"}, "rssi_24ghz": {"name": "Sila signálu 2,4 GHz"}, "rssi_5ghz": {"name": "Sila signálu 5 GHz"}, "channel_24ghz": {"name": "Kanál 2,4 GHz"}, "channel_5ghz": {"name": "Kanál 5 GHz"}, "ssid_24ghz": {"name": "SSID 2,4 GHz"}, "ssid_5ghz": {"name": "SSID 5 GHz"}, "mode": {"name": "Prevádzkový režim"}, "firmware_version": {"name": "Verzia firmvéru"}, "hardware_version": {"name": "Hardvérová verzia"}, "signal_quality_24ghz": {"name": "Kvalita signálu 2,4 GHz"}, "signal_quality_5ghz": {"name": "Kvalita signálu 5 GHz"}, "led_schedule_start": {"name": "Začiatok plánu LED"}, "led_schedule_end": {"name": "Koniec plánu LED"}, "api_latency_ms": {"name": "Latencia API"}, "last_successful_communication": {"name": "Posledná úspešná komunikácia"}
     },
     "binary_sensor": {
-      "internet_connected": {"name": "Internetové pripojenie"}, "connected_24ghz": {"name": "Pripojenie 2,4 GHz"}, "connected_5ghz": {"name": "Pripojenie 5 GHz"}, "high_speed": {"name": "Režim High Speed"}, "onemesh": {"name": "OneMesh"}
+      "internet_connected": {"name": "Internetové pripojenie"}, "connected_24ghz": {"name": "Pripojenie 2,4 GHz"}, "connected_5ghz": {"name": "Pripojenie 5 GHz"}, "high_speed": {"name": "Režim High Speed"}, "onemesh": {"name": "OneMesh"}, "led_enabled": {"name": "LED"}, "led_schedule_enabled": {"name": "Nočný režim LED"}
+    },
+    "switch": {
+      "led_enabled": {"name": "Ovládanie LED"}, "led_schedule_enabled": {"name": "Ovládanie nočného režimu LED"}, "high_speed": {"name": "Ovládanie High Speed"}, "onemesh": {"name": "Ovládanie OneMesh"}, "wifi_24_enabled": {"name": "Wi‑Fi 2,4 GHz"}, "wifi_5_enabled": {"name": "Wi‑Fi 5 GHz"}
+    },
+    "button": {
+      "restart": {"name": "Reštartovať"}
     }
   }
 }

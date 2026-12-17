@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- Added read-only LED state and LED night-mode schedule sensors using the local web UI forms.
+- Added read-only LED schedule start/end sensors.
+- Added local API latency and last successful communication sensors.
+- Added disabled-by-default native switches for verified LED, LED schedule, High Speed, OneMesh, and Wi-Fi band controls.
+- Added a disabled-by-default native restart button.
+- Write operations verify the returned device state and surface communication failures to Home Assistant.
+- Confirmed firmware availability checks use cloud-account endpoints and are not exposed.
+- Documented unsupported runtime, traffic, CPU, memory, temperature, and Ethernet-speed fields.
+
 ## 0.3.0 (unreleased)
 
 - Added an optional local client Device Tracker, disabled by default.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription
 from homeassistant.const import CONF_HOST, PERCENTAGE
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -31,6 +31,10 @@ SENSORS = (
     ExtenderSensorDescription(key="hardware_version", translation_key="hardware_version", icon="mdi:memory"),
     ExtenderSensorDescription(key="signal_quality_24ghz", translation_key="signal_quality_24ghz", native_unit_of_measurement=PERCENTAGE, icon="mdi:signal-cellular-3"),
     ExtenderSensorDescription(key="signal_quality_5ghz", translation_key="signal_quality_5ghz", native_unit_of_measurement=PERCENTAGE, icon="mdi:signal-cellular-3"),
+    ExtenderSensorDescription(key="led_schedule_start", translation_key="led_schedule_start", icon="mdi:weather-sunset-up"),
+    ExtenderSensorDescription(key="led_schedule_end", translation_key="led_schedule_end", icon="mdi:weather-sunset-down"),
+    ExtenderSensorDescription(key="api_latency_ms", translation_key="api_latency_ms", native_unit_of_measurement="ms", icon="mdi:timer-outline"),
+    ExtenderSensorDescription(key="last_successful_communication", translation_key="last_successful_communication", device_class=SensorDeviceClass.TIMESTAMP, icon="mdi:check-network"),
 )
 
 

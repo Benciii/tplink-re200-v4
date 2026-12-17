@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import time
+from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import quote, urlencode
 
@@ -21,6 +23,10 @@ READ_FORMS = (
     ("admin/one_mesh", "mesh_info"),
     ("admin/system", "sysmode"),
     ("admin/firmware", "upgrade"),
+    ("admin/ledgeneral", "setting"),
+    ("admin/ledpm", "setting"),
+    ("admin/wireless", "wireless_2g"),
+    ("admin/wireless", "wireless_5g"),
 )
 
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
@@ -73,6 +79,10 @@ def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
     mesh = responses.get(("admin/one_mesh", "mesh_info"), {}) or {}
     system = responses.get(("admin/system", "sysmode"), {}) or {}
     firmware = responses.get(("admin/firmware", "upgrade"), {}) or {}
+    led = responses.get(("admin/ledgeneral", "setting"), {}) or {}
+    led_schedule = responses.get(("admin/ledpm", "setting"), {}) or {}
+    wireless_2g = responses.get(("admin/wireless", "wireless_2g"), {}) or {}
+    wireless_5g = responses.get(("admin/wireless", "wireless_5g"), {}) or {}
     clients_24 = [client for client in clients if str(client.get("type", "")).lower() in ("2.4ghz", "2.4 ghz")]
     clients_5 = [client for client in clients if "5ghz" in str(client.get("type", "")).lower() or "5 ghz" in str(client.get("type", "")).lower()]
     return {
@@ -97,6 +107,12 @@ def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
         "connected_5ghz": repeater.get("repeater_conn_5g") == "connected",
         "high_speed": high_speed.get("enable") == "on",
         "onemesh": mesh.get("mesh_enable") == "on",
+        "led_enabled": led.get("enable") == "on",
+        "led_schedule_enabled": led_schedule.get("enable") == "on",
+        "led_schedule_start": led_schedule.get("time_start"),
+        "led_schedule_end": led_schedule.get("time_end"),
+        "wifi_24_enabled": wireless_2g.get("enable") == "on",
+        "wifi_5_enabled": wireless_5g.get("enable") == "on",
     }
 
 
@@ -126,7 +142,7 @@ class TPLinkExtenderApi:
         self._session = None
         self._stok = None
 
-    async def _post(self, path: str, form: dict[str, str]) -> dict[str, Any]:
+    async def _post(self, path: str, form: dict[str, Any]) -> dict[str, Any]:
         session = await self._get_session()
         try:
             async with session.post(
@@ -167,10 +183,14 @@ class TPLinkExtenderApi:
                 raise TPLinkExtenderAuthError("Login failed; check the local password")
             self._stok = str(stok)
 
+    def _endpoint_path(self, module: str, form: str) -> str:
+        form_query = form if "&form=" in form else quote(form)
+        return f"/cgi-bin/luci/;stok={quote(self._stok or '', safe='')}/{module}?form={form_query}"
+
     async def _read_one(self, module: str, form: str) -> Any:
         if not self._stok:
             await self._login_locked()
-        path = f"/cgi-bin/luci/;stok={quote(self._stok or '', safe='')}/{module}?form={quote(form)}"
+        path = self._endpoint_path(module, form)
         try:
             result = await self._post(path, {"operation": "read"})
         except TPLinkExtenderHttpError as err:
@@ -178,23 +198,102 @@ class TPLinkExtenderApi:
                 raise
             self._stok = None
             await self._login_locked()
-            path = f"/cgi-bin/luci/;stok={quote(self._stok or '', safe='')}/{module}?form={quote(form)}"
+            path = self._endpoint_path(module, form)
             result = await self._post(path, {"operation": "read"})
         if result.get("success"):
             return result.get("data")
         if result.get("errorcode") in ("permission denied", "no permission", "timeout", "invalid token"):
             self._stok = None
             await self._login_locked()
-            path = f"/cgi-bin/luci/;stok={quote(self._stok or '', safe='')}/{module}?form={quote(form)}"
+            path = self._endpoint_path(module, form)
             retry = await self._post(path, {"operation": "read"})
             if retry.get("success"):
                 return retry.get("data")
         raise TPLinkExtenderConnectionError(f"Read failed for {module}?form={form}")
 
+    async def _write_one(self, module: str, form: str, values: dict[str, Any]) -> Any:
+        """Write a web-UI-verified form and return its response data."""
+        if not self._stok:
+            await self._login_locked()
+        path = self._endpoint_path(module, form)
+        payload = {"operation": "write", **values}
+        try:
+            result = await self._post(path, payload)
+        except TPLinkExtenderHttpError as err:
+            if err.status not in (401, 403):
+                raise
+            self._stok = None
+            await self._login_locked()
+            path = self._endpoint_path(module, form)
+            result = await self._post(path, payload)
+        if result.get("success"):
+            return result.get("data")
+        if result.get("errorcode") in ("permission denied", "no permission", "timeout", "invalid token"):
+            self._stok = None
+            await self._login_locked()
+            retry = await self._post(path, payload)
+            if retry.get("success"):
+                return retry.get("data")
+        raise TPLinkExtenderConnectionError(f"Write failed for {module}?form={form}")
+
+    async def async_set_led(self, enabled: bool) -> bool:
+        await self._write_one("admin/ledgeneral", "setting", {"enable": "on" if enabled else "off"})
+        state = await self._read_one("admin/ledgeneral", "setting")
+        return bool(state and state.get("enable") == ("on" if enabled else "off"))
+
+    async def async_set_led_schedule(self, enabled: bool) -> bool:
+        current = await self._read_one("admin/ledpm", "setting") or {}
+        values = {"enable": "on" if enabled else "off"}
+        for field in ("time_start", "time_end"):
+            if current.get(field) is not None:
+                values[field] = current[field]
+        await self._write_one("admin/ledpm", "setting", values)
+        state = await self._read_one("admin/ledpm", "setting")
+        return bool(state and state.get("enable") == values["enable"])
+
+    async def async_set_high_speed(self, enabled: bool) -> bool:
+        current = await self._read_one("admin/high_speed", "settings") or {}
+        values = {key: current[key] for key in ("mode", "manual_type") if key in current}
+        values["enable"] = "on" if enabled else "off"
+        await self._write_one("admin/high_speed", "settings", values)
+        state = await self._read_one("admin/high_speed", "settings")
+        return bool(state and state.get("enable") == values["enable"])
+
+    async def async_set_onemesh(self, enabled: bool) -> bool:
+        current = await self._read_one("admin/one_mesh", "mesh_info") or {}
+        values = dict(current)
+        values["mesh_enable"] = "on" if enabled else "off"
+        await self._write_one("admin/one_mesh", "mesh_info", values)
+        state = await self._read_one("admin/one_mesh", "mesh_info")
+        return bool(state and state.get("mesh_enable") == values["mesh_enable"])
+
+    async def async_set_wifi_band(self, band: str, enabled: bool) -> bool:
+        if band not in ("2g", "5g"):
+            raise ValueError("Unsupported Wi-Fi band")
+        source_form = "wireless_2g" if band == "2g" else "wireless_5g"
+        source = await self._read_one("admin/wireless", source_form) or {}
+        source["enable"] = "on" if enabled else "off"
+        values: dict[str, Any] = {}
+        for key, value in source.items():
+            values[f"wireless_2g_{key}"] = value
+            values[f"wireless_5g_{key}"] = value
+        values["wireless_2g_hwmode"] = "bgn"
+        values["wireless_5g_hwmode"] = "anac_5"
+        await self._write_one("admin/wireless", "wireless_2g&form=wireless_5g", values)
+        state = await self._read_one("admin/wireless", source_form)
+        return bool(state and state.get("enable") == source["enable"])
+
+    async def async_reboot(self) -> None:
+        await self._write_one("admin/system", "reboot", {})
+
     async def async_get_data(self) -> dict[str, Any]:
         async with self._request_lock:
+            started = time.perf_counter()
             responses: dict[tuple[str, str], Any] = {}
             for module, form in READ_FORMS:
                 responses[(module, form)] = await self._read_one(module, form)
-            return build_device_data(responses)
+            data = build_device_data(responses)
+            data["api_latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
+            data["last_successful_communication"] = datetime.now(timezone.utc)
+            return data
 
