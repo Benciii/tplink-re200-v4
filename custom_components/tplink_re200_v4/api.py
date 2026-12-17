@@ -20,6 +20,7 @@ READ_FORMS = (
     ("admin/high_speed", "settings"),
     ("admin/one_mesh", "mesh_info"),
     ("admin/system", "sysmode"),
+    ("admin/firmware", "upgrade"),
 )
 
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
@@ -60,6 +61,7 @@ def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
     high_speed = responses.get(("admin/high_speed", "settings"), {}) or {}
     mesh = responses.get(("admin/one_mesh", "mesh_info"), {}) or {}
     system = responses.get(("admin/system", "sysmode"), {}) or {}
+    firmware = responses.get(("admin/firmware", "upgrade"), {}) or {}
     clients_24 = [client for client in clients if str(client.get("type", "")).lower() in ("2.4ghz", "2.4 ghz")]
     clients_5 = [client for client in clients if "5ghz" in str(client.get("type", "")).lower() or "5 ghz" in str(client.get("type", "")).lower()]
     return {
@@ -74,6 +76,8 @@ def build_device_data(responses: dict[tuple[str, str], Any]) -> dict[str, Any]:
         "ssid_24ghz": repeater.get("repeater_ssid_24g"),
         "ssid_5ghz": repeater.get("repeater_ssid_5g"),
         "mode": system.get("mode"),
+        "firmware_version": firmware.get("firmware_version"),
+        "hardware_version": firmware.get("hardware_version"),
         "internet_connected": repeater.get("internet_status") == "connected",
         "connected_24ghz": repeater.get("repeater_conn_24g") == "connected",
         "connected_5ghz": repeater.get("repeater_conn_5g") == "connected",

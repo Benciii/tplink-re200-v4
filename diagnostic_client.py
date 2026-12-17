@@ -22,6 +22,7 @@ READ_FORMS = (
     ("admin/high_speed", "settings"),
     ("admin/one_mesh", "mesh_info"),
     ("admin/system", "sysmode"),
+    ("admin/firmware", "upgrade"),
 )
 
 _IP_RE = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")

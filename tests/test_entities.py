@@ -22,6 +22,8 @@ def test_entity_keys_and_unique_id_suffixes_are_unchanged():
         "ssid_24ghz",
         "ssid_5ghz",
         "mode",
+        "firmware_version",
+        "hardware_version",
     ]
     assert [description.key for description in BINARY_SENSORS] == [
         "internet_connected",

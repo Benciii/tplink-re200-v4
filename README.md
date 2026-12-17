@@ -15,11 +15,14 @@ not been verified.
 - DataUpdateCoordinator with a default 60-second polling interval.
 - Configurable polling interval through Options Flow.
 - Device Registry support with a stable identity based on the extender MAC.
-- Read-only sensors for clients, RSSI, channels, SSIDs, and operating mode.
+- Read-only sensors for clients, RSSI, channels, SSIDs, operating mode, firmware version, and hardware version.
 - Read-only binary sensors for Internet, band connectivity, High Speed, and OneMesh.
 - No reboot, configuration writes, switches, or other mutating operations.
 
-This project is experimental. The current release is `0.1.1`.
+This project is experimental. The next unreleased version is `0.2.0`.
+
+The tested firmware does not expose a verified uptime value through the local
+read-only API, so this version does not create an uptime sensor.
 
 ## HACS installation
 

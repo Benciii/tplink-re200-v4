@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (unreleased)
 
+- Added read-only firmware version and hardware version sensors from the supported firmware endpoint.
+- Added the extender's local configuration URL to the Home Assistant Device Registry.
+- Did not add an uptime sensor because the tested local API does not expose a verified uptime value.
 - Added automated Gitleaks scanning in GitHub Actions.
 - Improved diagnostic anonymization and runtime error redaction.
 - Set a privacy-preserving GitHub noreply identity for future commits.

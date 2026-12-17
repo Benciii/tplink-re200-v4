@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySensorEntityDescription
+from homeassistant.const import CONF_HOST
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, get_configuration_url
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -36,12 +37,14 @@ class ExtenderBinarySensor(CoordinatorEntity, BinarySensorEntity):
         super().__init__(coordinator)
         self.entity_description = description
         identity = coordinator.data.get("identity") or entry.entry_id
+        configuration_url = get_configuration_url(entry.data[CONF_HOST])
         self._attr_unique_id = f"{identity}_{description.key}".lower().replace(":", "").replace("-", "")
         self._attr_device_info = {
             "identifiers": {(DOMAIN, str(identity))},
             "name": "TP-Link RE200 V4",
             "manufacturer": "TP-Link",
             "model": "RE200 V4",
+            "configuration_url": configuration_url,
         }
 
     @property

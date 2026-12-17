@@ -3,7 +3,8 @@
 import json
 from pathlib import Path
 
-from custom_components.tplink_re200_v4.api import _safe_error, build_device_data
+from custom_components.tplink_re200_v4.api import READ_FORMS, _safe_error, build_device_data
+from custom_components.tplink_re200_v4.const import get_configuration_url
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -21,6 +22,7 @@ def test_build_device_data():
         ("admin/high_speed", "settings"): load("high_speed"),
         ("admin/one_mesh", "mesh_info"): load("mesh"),
         ("admin/system", "sysmode"): load("system"),
+        ("admin/firmware", "upgrade"): load("firmware"),
     }
     data = build_device_data(responses)
     assert data["identity"] == "TEST-DEVICE-PRIMARY"
@@ -31,6 +33,8 @@ def test_build_device_data():
     assert data["rssi_5ghz"] == -61
     assert data["high_speed"] is False
     assert data["onemesh"] is True
+    assert data["firmware_version"] == "1.0.8 Build 20210916 Rel. 59255"
+    assert data["hardware_version"] == "V4"
 
 
 def test_safe_error_redacts_network_identifiers():
@@ -41,4 +45,11 @@ def test_safe_error_redacts_network_identifiers():
     assert private_ip not in error
     assert mac not in error
     assert "secret-token" not in error
+
+
+def test_firmware_endpoint_and_configuration_url_are_supported():
+    assert ("admin/firmware", "upgrade") in READ_FORMS
+    assert not any(form == "uptime" for _module, form in READ_FORMS)
+    assert get_configuration_url("192.0.2.10") == "http://192.0.2.10"
+    assert get_configuration_url("http://192.0.2.10/") == "http://192.0.2.10"
 
